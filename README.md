@@ -100,5 +100,3 @@ gmail-chief-of-staff/
     └── tone_profile.txt    # Your writing voice definition
 ```
 ---
-## License & Disclaimers
-This project is built for educational and productivity purposes. Ensure compliance with Google's API User Data Policy when accessing Gmail data.
