@@ -1,0 +1,182 @@
+# Product Requirement Document (PRD) 📋
+## Product Name: Chief of Staff AI Agent (Gmail Triage & Drafting Assistant)
+|
+ Document Metadata 
+|
+ Value 
+|
+|
+:---
+|
+:---
+|
+|
+**
+Author
+**
+|
+ Aastha Sharma 
+|
+|
+**
+Status
+**
+|
+ Draft 
+|
+|
+**
+Date
+**
+|
+ July 8, 2026 
+|
+|
+**
+Version
+**
+|
+ v1.0 
+|
+---
+## 1. Executive Summary
+### Problem Statement
+Modern professionals, executives, and business owners receive hundreds of emails daily. Triaging these messages, filtering noise from critical updates, and drafting personalized, context-aware replies consumes hours of cognitive load. Existing email auto-responders either send cold, generic templates that lack the user's authentic voice, or they act as black-box models that execute actions without human oversight, leading to clinical safety or business relationship risks.
+### Solution
+The **Chief of Staff AI Agent** is an intelligent inbox assistant that reads, prioritizes, and drafts responses to emails via the Model Context Protocol (MCP). It features a two-stage LLM engine:
+1. **The Triage Engine**: Classifies incoming mail based on urgency and category, presenting a ranked digest.
+2. **The Drafting Engine**: Uses a tone profile and full thread context to draft replies in the user's voice.
+To ensure absolute reliability, it features a **Human-in-the-Loop Approval Gate** (The Draft Desk), preventing any email from being sent without explicit user review.
+---
+## 2. Goals & Objectives
+### Business Goals
+- Increase professional productivity by reducing time spent on routine email management by **50%**.
+- Ensure **zero** unauthorized or incorrect emails are sent on behalf of the user.
+- Build a reusable architecture (using MCP) that can be extended to other messaging platforms (Slack, Teams, etc.).
+### Product Goals
+- Provide an accurate, daily prioritized digest.
+- Generate high-quality drafts that match the user's writing style, requiring minor or no edits **>80%** of the time.
+- Establish a dead-simple review mechanism (Approve/Edit/Reject).
+### Out of Scope (Phase 1)
+- Auto-sending emails without review (completely automated mode is deferred to Phase 2 for safety).
+- Supporting email providers other than Gmail (e.g., Outlook, Yahoo).
+- Deep calendar scheduling integration (handled in future phases).
+---
+## 3. Target Audience & User Personas
+### Persona A: The Busy Founder / Executive (Primary)
+- **Profile**: Manages multiple projects, receives 150+ emails a day, relies heavily on quick communications but needs to maintain a professional, warm tone.
+- **Pain Points**: Spends late nights replying to emails; misses urgent client inquiries due to newsletters and internal chatter.
+- **Needs**: An assistant that filters out the noise and prepares drafts so they only have to hit "send".
+### Persona B: The Customer Success Lead (Secondary)
+- **Profile**: Manages client relationships, receives repetitive questions, needs to write consistent replies.
+- **Pain Points**: Writing the same type of email repeatedly; copy-pasting templates feels robotic.
+- **Needs**: Drafts that automatically pull historical context and follow a "one-ask rule" to keep clients focused.
+---
+## 4. Key Features & Requirements
+We classify requirements using MoSCoW prioritization: **Must Have (P0)**, **Should Have (P1)**, **Could Have (P2)**.
+### 4.1. Gmail MCP Integration (Read/Write) — **P0**
+- **FR-1.1**: The agent must connect securely to the user's Gmail inbox via the Gmail MCP Server.
+- **FR-1.2**: Must support OAuth 2.0 authentication to protect user credentials.
+- **FR-1.3**: The agent must be able to list threads, read full message details (including body, headers, sender, date), and send emails/drafts.
+### 4.2. Triage & Ranking Engine — **P0**
+- **FR-2.1**: The system must extract thread metadata and feed it to a fast LLM (e.g., Groq Llama 3) for classification.
+- **FR-2.2**: The LLM must classify emails into categories:
+  - *Priority*: Urgent, High, Medium, Low.
+  - *Category*: Client Inquiry, Internal, Updates/Newsletters, Action Required, Informational.
+- **FR-2.3**: Must output a clean, sorted digest markdown showing only threads that require attention.
+### 4.3. Personalized Drafting Engine — **P0**
+- **FR-3.1**: The agent must generate replies based on a user-defined **Tone Profile** (personality, constraints, signature).
+- **FR-3.2**: Must inject context including the last 3-5 emails of the thread to maintain conversation continuity.
+- **FR-3.3**: Must enforce the **One-Ask Rule** (replies should lead with or highlight exactly *one* question or call-to-action).
+- **FR-3.4**: Must allow length limits (e.g., "keep replies under 3 sentences unless detailed technical details are requested").
+### 4.4. Human-in-the-Loop Approval Gate — **P0**
+- **FR-4.1**: Before any draft is sent, it must be staged in a "Draft Desk" area.
+- **FR-4.2**: The user must be presented with three choices:
+  - **Approve**: Immediately sends the email.
+  - **Edit**: Allows the user to modify the text before sending.
+  - **Reject / Regenerate**: Deletes the draft or requests a new draft with feedback notes.
+### 4.5. Voice and Audio Support — **P1**
+- **FR-5.1**: Provide text-to-speech functionality to read out the daily triage summary for hands-free commuting check-ins.
+---
+## 5. User Flows
+### Flow A: Daily Triage & Review
+1. The user launches the Chief of Staff agent.
+2. The agent fetches the latest 20 unread emails.
+3. The Triage Engine ranks and groups the emails, displaying a summary table.
+4. For each priority thread, the Drafting Engine automatically prepares a response.
+5. The Draft Desk interface opens. The user reviews Draft #1.
+6. The user clicks **Approve**. The email is sent.
+7. The user reviews Draft #2, makes a quick typo fix, and clicks **Send**.
+8. The user clicks **Reject** on Draft #3 as it's no longer relevant.
+---
+## 6. Non-Functional Requirements (NFRs)
+### Security & Privacy
+- **NFR-6.1**: All Google OAuth credentials must be stored locally in the environment configuration and never logged or sent to unauthorized servers.
+- **NFR-6.2**: AI models must respect data privacy; do not use sensitive user emails for training public models.
+### Performance & Latency
+- **NFR-6.3**: Email triaging and classification of 10 threads must complete in under **10 seconds**.
+- **NFR-6.4**: Draft generation for a single thread must complete in under **3 seconds** using Groq or similar high-speed inference.
+### Reliability
+- **NFR-6.5**: The system must handle network failures gracefully, caching drafts locally if the Gmail API is temporarily unreachable.
+---
+## 7. Metrics & Success Criteria
+- **Triage Accuracy**: >90% agreement between AI-assigned priority and user action (e.g., user didn't have to manually hunt for missed urgent emails).
+- **Draft Acceptance Rate**: >75% of generated drafts are sent either as-is or with minor edits (<20% text changed).
+- **Average Handling Time (AHT)**: Reduce average time spent per email from 2 minutes to under 20 seconds (including review/edit).
+---
+## 8. Risks & Mitigations
+|
+ Risk 
+|
+ Impact 
+|
+ Likelihood 
+|
+ Mitigation Strategy 
+|
+|
+:---
+|
+:---:
+|
+:---:
+|
+:---
+|
+|
+**
+AI Hallucinations / Wrong Info
+**
+|
+ Critical 
+|
+ Medium 
+|
+ Strict 
+**
+Human-in-the-Loop
+**
+ gate ensures no email is ever sent automatically without human validation. 
+|
+|
+**
+Gmail API Rate Limiting
+**
+|
+ Medium 
+|
+ Low 
+|
+ Implement query caching and exponential backoff for API calls. 
+|
+|
+**
+Stale Tone Profiles
+**
+|
+ Low 
+|
+ Medium 
+|
+ Provide an easy configuration file where users can update examples of their recent replies. 
+|
