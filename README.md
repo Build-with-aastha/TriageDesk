@@ -29,7 +29,7 @@ graph TD
 - A secure gate that holds all drafted replies for review.
 - Allows you to **Approve**, **Edit**, or **Reject** any response before it is sent back out via the Gmail MCP server.
 ---
-## 🛠️ Technology Stack
+## Technology Stack
 - **Core**: Node.js / Python
 - **Protocol**: Model Context Protocol (MCP)
 - **APIs**: Gmail API (Google Workspace OAuth)
@@ -100,5 +100,5 @@ gmail-chief-of-staff/
     └── tone_profile.txt    # Your writing voice definition
 ```
 ---
-## ⚖️ License & Disclaimers
+## License & Disclaimers
 This project is built for educational and productivity purposes. Ensure compliance with Google's API User Data Policy when accessing Gmail data.
