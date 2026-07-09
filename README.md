@@ -1,7 +1,7 @@
 # TriageDesk
 
 [![Live Demo](https://shields.io)](https://ai.studio/apps/fde4648b-a10f-40fc-8b43-b9d57b915438?fullscreenApplet=true)
-
+[![Watch the Demo](https://shields.io)](https://drive.google.com/file/d/1tZMYc-ukDXXXtoR2TLQqIU6Sl3HEufLC/view?usp=drivesdk)
 # Chief of Staff AI Agent 
 > **An intelligent, context-aware email assistant that reads, triages, drafts, and manages your Gmail inbox with human-in-the-loop approval.**
 The **Chief of Staff AI Agent** is a next-generation workspace assistant built using the **Model Context Protocol (MCP)**. Instead of letting emails pile up or replying with generic AI templates, this agent automates the reading, prioritization, and drafting of email replies while keeping you in complete control through an approval gate.
